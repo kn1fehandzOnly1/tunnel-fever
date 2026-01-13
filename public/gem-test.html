@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gem Generator Test</title>
+    <script src="https://code.playcanvas.com/playcanvas-stable.min.js"></script>
+    <script src="gemGenerator.js"></script>
+</head>
+<body>
+    <canvas id="application-canvas"></canvas>
+    <script>
+        const canvas = document.getElementById('application-canvas');
+        const app = new pc.Application(canvas, {
+            mouse: new pc.Mouse(canvas),
+            touch: new pc.TouchDevice(canvas),
+            graphicsDeviceOptions: { preferWebGl2: true }
+        });
+
+        // Camera
+        const camera = new pc.Entity('camera');
+        camera.addComponent('camera', {
+            clearColor: new pc.Color(0.1, 0.1, 0.1)
+        });
+        camera.setLocalPosition(0, 0, 5);
+        app.root.addChild(camera);
+
+        // Light
+        const light = new pc.Entity('light');
+        light.addComponent('light', { type: 'directional' });
+        light.setLocalEulerAngles(45, 30, 0);
+        app.root.addChild(light);
+
+        // Gem entity with generator
+        const gemEntity = new pc.Entity('gem');
+        gemEntity.addComponent('script');
+        gemEntity.script.create('gemGenerator', {
+            attributes: {
+                shape: 'diamond',
+                size: 0.5,
+                thickness: 0.1,
+                color: [0.2, 0.9, 1.0],
+                metalness: 0.0,
+                gloss: 0.75,
+                autoGenerate: true
+            }
+        });
+        app.root.addChild(gemEntity);
+
+        app.start();
+    </script>
+</body>
+</html>
